@@ -1,0 +1,75 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    color: #302b25;
+    background-color: #f8f3e9;
+}
+
+header {
+    text-align: center;
+    padding: 24px;
+    color: white;
+    background-color: #315b42;
+}
+
+header h1 {
+    margin: 0;
+}
+
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.navigation a {
+    color: white;
+    margin: 6px 12px;
+}
+
+
+.welcome, .share {
+    background-color: #e8e1d2;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.recipe-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.recipe-card {
+    flex-grow: 1;
+    flex-basis: 240px;
+    padding: 20px;
+    border: 2px solid #c7b8a0;
+    background-color: white;
+}
+
+/*
+.recipe-image {
+
+   on top of text?
+   white border around picture maybe yellow, make it pop on the tan background.
+}
+*/
+
+.recipe-card h3 {
+    margin-top: 0;
+}
+
+
+.share {
+    margin-top: 30px;
+}
+
+footer {
+    text-align: center;
+    padding: 12px;
+    color: white;
+    background-color: #315b42;
+}
+
