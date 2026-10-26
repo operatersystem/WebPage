@@ -1,75 +1,316 @@
+/* Shared colors and comfortable spacing for every page. */
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: Arial, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
     margin: 0;
-    color: #302b25;
-    background-color: #f8f3e9;
+    color: #302f29;
+    background-color: #faf6ee;
+}
+
+h1, h2, h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.2;
+}
+
+h2 {
+    margin: 0 0 16px;
+    color: #274b39;
+    font-size: 2.25rem;
+}
+
+h3 {
+    margin: 0 0 16px;
+    color: #274b39;
+    font-size: 1.5rem;
+}
+
+h4 {
+    margin: 24px 0 8px;
+    font-size: 1.05rem;
+    line-height: 1.5;
+}
+
+p {
+    margin: 0 0 16px;
+}
+
+a {
+    color: #854126;
+    text-underline-offset: 4px;
+    transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+a:hover {
+    color: #274b39;
+}
+
+a:focus-visible {
+    outline: 3px solid #854126;
+    outline-offset: 4px;
 }
 
 header {
     text-align: center;
-    padding: 24px;
-    color: white;
-    background-color: #315b42;
+    padding: 40px 24px 20px;
+    color: #fffaf0;
+    background-color: #274b39;
+    border-bottom: 5px solid #d8b77b;
 }
 
 header h1 {
-    margin: 0;
+    margin: 0 0 12px;
+    font-size: 2.75rem;
+    font-weight: normal;
 }
 
-.navigation {
+header p {
+    margin-bottom: 24px;
+    color: #e2e9dc;
+}
+
+/* Wrapping links keep navigation usable on narrow screens. */
+nav, .navigation {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    margin-top: 20px;
+    gap: 6px;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding-top: 16px;
+    border-top: 1px solid #587260;
 }
 
-.navigation a {
-    color: white;
-    margin: 6px 12px;
+nav a, .navigation a {
+    display: block;
+    padding: 8px 14px;
+    border-radius: 6px;
+    color: #fffaf0;
+    font-size: 0.95rem;
+    font-weight: bold;
+    text-decoration: none;
 }
 
+nav a:hover, .navigation a:hover {
+    color: #fffaf0;
+    background-color: #3d654b;
+}
+
+nav a:focus-visible {
+    outline-color: #f0ce91;
+}
+
+main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 48px 24px;
+}
+
+main > p {
+    max-width: 70ch;
+}
+
+main > section {
+    margin: 32px 0;
+    padding: 32px;
+    border: 1px solid #e2dacb;
+    border-radius: 12px;
+    background-color: #fffdf8;
+}
+
+main > section > p {
+    max-width: 65ch;
+}
+
+main > section > p:last-child {
+    margin-bottom: 0;
+}
 
 .welcome, .share {
-    background-color: #e8e1d2;
-    padding: 20px;
-    margin-bottom: 30px;
+    padding: 36px;
+    background-color: #edf0e4;
+    border-color: #d6dec9;
 }
 
+.welcome {
+    margin-top: 0;
+    border-left: 5px solid #315b42;
+}
+
+.welcome h2 {
+    font-size: 2.5rem;
+}
+
+.welcome p {
+    font-size: 1.1rem;
+}
+
+/* Equal-width cards wrap naturally without a separate mobile layout. */
 .recipe-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: 20px;
 }
 
 .recipe-card {
-    flex-grow: 1;
-    flex-basis: 240px;
-    padding: 20px;
-    border: 2px solid #c7b8a0;
-    background-color: white;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 240px;
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid #e2dacb;
+    border-top: 4px solid #b67b4a;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: 0 4px 12px #302b2508;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-/*
-.recipe-image {
-
-   on top of text?
-   white border around picture maybe yellow, make it pop on the tan background.
+.recipe-card:hover {
+    border-color: #b67b4a;
+    box-shadow: 0 6px 16px #302b2512;
 }
-*/
 
 .recipe-card h3 {
     margin-top: 0;
 }
 
+.recipe-card p {
+    margin-bottom: 24px;
+}
 
-.share {
-    margin-top: 30px;
+.recipe-card a, .share a {
+    align-self: flex-start;
+    display: inline-block;
+    padding: 9px 16px;
+    border-radius: 6px;
+    color: #fffaf0;
+    background-color: #315b42;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.recipe-card a {
+    margin-top: auto;
+}
+
+.recipe-card a:hover, .share a:hover {
+    color: #fffaf0;
+    background-color: #1e3d2b;
+}
+
+/* Keep existing photo placeholders and future photos neatly framed. */
+.recipe-image {
+    display: block;
+    width: 100%;
+    height: 280px;
+    margin: 24px 0;
+    padding: 8px;
+    border: 1px solid #ddd3c1;
+    border-radius: 8px;
+    background-color: #eee7d9;
+    color: #555044;
+    font-size: 0.95rem;
+    object-fit: cover;
+}
+
+ul, ol {
+    margin: 12px 0 24px;
+    padding-left: 28px;
+}
+
+ul li {
+    padding-left: 6px;
+    margin-bottom: 8px;
+}
+
+li::marker {
+    color: #315b42;
+    font-weight: bold;
+}
+
+ol li {
+    padding: 0 0 24px 12px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #e2dacb;
+}
+
+ol li:last-child {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: 0;
+}
+
+ol h4 {
+    margin-top: 0;
+}
+
+ol p {
+    max-width: 70ch;
+}
+
+ol .recipe-image {
+    height: 180px;
+    margin: 16px 0 0;
 }
 
 footer {
     text-align: center;
-    padding: 12px;
-    color: white;
-    background-color: #315b42;
+    padding: 24px;
+    color: #fffaf0;
+    background-color: #274b39;
+    border-top: 5px solid #d8b77b;
 }
 
+footer p {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.15rem;
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 28px 16px 16px;
+    }
+
+    header h1 {
+        font-size: 2.1rem;
+    }
+
+    nav a, .navigation a {
+        padding: 10px 12px;
+    }
+
+    main {
+        padding: 28px 16px;
+    }
+
+    main > section, .welcome, .share {
+        padding: 24px 18px;
+        margin-bottom: 24px;
+    }
+
+    h2, .welcome h2 {
+        font-size: 1.85rem;
+    }
+
+    .recipe-card {
+        padding: 20px;
+    }
+
+    .recipe-image {
+        height: 190px;
+    }
+
+    ol .recipe-image {
+        height: 140px;
+    }
+
+    ol li {
+        padding-left: 4px;
+    }
+}
