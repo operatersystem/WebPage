@@ -1,17 +1,38 @@
+const recipeApiUrl = "http://chronos.cs.elon.edu/akaufman3/api";
+
 document.addEventListener("DOMContentLoaded", loadHomeRecipes);
 document.addEventListener("DOMContentLoaded", loadRecipeDetails);
 
-
-function loadHomeRecipes() {
+async function loadHomeRecipes() {
     const recipeContainer = document.getElementById("recipe-list");
 
-    if (recipeContainer) {
+    if (!recipeContainer) {
+        return;
+    }
+
+    recipeContainer.textContent = "Loading recipes...";
+
+    try {
+        const response = await fetch(recipeApiUrl + "/recipes");
+
+        if (response.status !== 200) {
+            recipeContainer.textContent =
+                "Unable to load recipes. Please try again later.";
+            return;
+        }
+
+        const recipes = await response.json();
+
         recipeContainer.innerHTML = "";
 
-        for (const recipe of recipeList) {
+        for (const recipe of recipes) {
             const recipeCard = buildRecipeCard(recipe);
             recipeContainer.append(recipeCard);
         }
+    } catch (error) {
+        console.log(error);
+        recipeContainer.textContent =
+            "Unable to connect to the recipe server. Please try again later.";
     }
 }
 
@@ -30,18 +51,51 @@ function buildRecipeCard(recipe) {
     return recipeCard;
 }
 
+async function loadRecipeDetails() {
+    const recipeContainer = document.querySelector("main");
 
-function loadRecipeDetails() {
-    for (const recipe of recipeList) {
-        const recipeContainer =
-            document.getElementById("recipe-" + recipe.id);
+    if (!recipeContainer) {
+        return;
+    }
 
-        if (recipeContainer) {
-            buildRecipeDetails(recipe, recipeContainer);
+    let recipeId;
+
+    if (recipeContainer.id === "recipe-1") {
+        recipeId = 1;
+    } else if (recipeContainer.id === "recipe-2") {
+        recipeId = 2;
+    } else if (recipeContainer.id === "recipe-3") {
+        recipeId = 3;
+    } else {
+        return;
+    }
+
+    recipeContainer.textContent = "Loading recipe...";
+
+    try {
+        const response = await fetch(
+            recipeApiUrl + "/recipe/" + recipeId
+        );
+
+        if (response.status === 404) {
+            recipeContainer.textContent = "Recipe not found.";
+            return;
         }
+
+        if (response.status !== 200) {
+            recipeContainer.textContent =
+                "Unable to load this recipe. Please try again later.";
+            return;
+        }
+
+        const recipe = await response.json();
+        buildRecipeDetails(recipe, recipeContainer);
+    } catch (error) {
+        console.log(error);
+        recipeContainer.textContent =
+            "Unable to connect to the recipe server. Please try again later.";
     }
 }
-
 
 function buildRecipeDetails(recipe, recipeContainer) {
     recipeContainer.innerHTML = "";
@@ -71,13 +125,11 @@ function buildRecipeDetails(recipe, recipeContainer) {
     recipeContainer.append(backParagraph);
 }
 
-
 function addTextElement(tagName, content, parentElement) {
     const newElement = document.createElement(tagName);
     newElement.textContent = content;
     parentElement.append(newElement);
 }
-
 
 function buildRecipeImage(imageSource, imageAlt) {
     const image = document.createElement("img");
@@ -87,7 +139,6 @@ function buildRecipeImage(imageSource, imageAlt) {
 
     return image;
 }
-
 
 function buildIngredients(recipe) {
     const ingredientsSection = document.createElement("section");
@@ -109,7 +160,6 @@ function buildIngredients(recipe) {
 
     return ingredientsSection;
 }
-
 
 function buildDirections(recipe) {
     const directionsSection = document.createElement("section");

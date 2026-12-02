@@ -1,0 +1,13 @@
+{
+  "name": "cookbook-backend",
+  "version": "1.0.0",
+  "description": "Backend API for Alex's Cookbook",
+  "type": "module",
+  "main": "app.js",
+  "private": true,
+  "dependencies": {
+    "body-parser": "^2.4.0",
+    "cors": "^2.8.6",
+    "express": "^5.3.0"
+  }
+}

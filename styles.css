@@ -1,4 +1,4 @@
-/* Shared colors and comfortable spacing for every page. */
+
 * {
     box-sizing: border-box;
 }
@@ -73,7 +73,7 @@ header p {
     color: #e2e9dc;
 }
 
-/* Wrapping links keep navigation usable on narrow screens. */
+
 nav, .navigation {
     display: flex;
     flex-wrap: wrap;
@@ -149,7 +149,7 @@ main > section > p:last-child {
     font-size: 1.1rem;
 }
 
-/* Equal-width cards wrap naturally without a separate mobile layout. */
+
 .recipe-list {
     display: flex;
     flex-wrap: wrap;
@@ -203,7 +203,7 @@ main > section > p:last-child {
     background-color: #1e3d2b;
 }
 
-/* Keep existing photo placeholders and future photos neatly framed. */
+
 .recipe-image {
     display: block;
     width: 100%;

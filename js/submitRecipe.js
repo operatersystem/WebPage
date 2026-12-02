@@ -5,23 +5,70 @@ function setupRecipeForm() {
     recipeForm.addEventListener("submit", handleRecipeSubmit);
 }
 
-function handleRecipeSubmit(event) {
-    // Keep the browser from navigating away from the form.
+async function handleRecipeSubmit(event) {
     event.preventDefault();
 
+    const form = document.getElementById("recipe-form");
     const formMessage = document.getElementById("form-message");
+    const submitButton = form.querySelector("button[type='submit']");
+
     formMessage.textContent = "";
 
-    const isValid = validateRecipeForm();
-
-    if (isValid) {
-        formMessage.style.color = "#274b39";
-        formMessage.textContent =
-            "All fields look good. Your recipe has not been submitted.";
-    } else {
+    if (!validateRecipeForm()) {
         formMessage.style.color = "#a12622";
         formMessage.textContent =
             "Please correct the fields marked below.";
+        return;
+    }
+
+    const submission = {
+        submitterName:
+            document.getElementById("submitter-name").value.trim(),
+        submitterEmail:
+            document.getElementById("submitter-email").value.trim(),
+        recipeTitle:
+            document.getElementById("recipe-title").value.trim(),
+        category:
+        document.getElementById("recipe-category").value,
+        ingredients:
+            document.getElementById("recipe-ingredients").value.trim(),
+        directions:
+            document.getElementById("recipe-directions").value.trim()
+    };
+
+    submitButton.disabled = true;
+    formMessage.style.color = "#302f29";
+    formMessage.textContent = "Submitting your recipe...";
+
+    try {
+        const response = await fetch(
+            "http://chronos.cs.elon.edu/akaufman3/api/submission",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(submission)
+            }
+        );
+
+        const result = await response.json();
+
+        if (response.status === 201) {
+            formMessage.style.color = "#274b39";
+            formMessage.textContent = result.message;
+            form.reset();
+        } else {
+            formMessage.style.color = "#a12622";
+            formMessage.textContent = result.message;
+        }
+    } catch (error) {
+        console.log(error);
+        formMessage.style.color = "#a12622";
+        formMessage.textContent =
+            "Unable to confirm your submission. Please try again later.";
+    } finally {
+        submitButton.disabled = false;
     }
 }
 
