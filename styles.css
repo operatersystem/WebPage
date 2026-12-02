@@ -283,6 +283,86 @@ main > h2 + p {
     margin-right: auto;
 }
 
+/* Recipe submission form */
+
+#recipe-form {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.form-field {
+    margin-bottom: 24px;
+}
+
+.form-field label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.form-field > p {
+    margin-bottom: 8px;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #b9b09f;
+    border-radius: 6px;
+    background-color: #fff;
+    color: #302f29;
+    font: inherit;
+}
+
+.form-field textarea {
+    resize: vertical;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    outline: 2px solid #315b42;
+    outline-offset: 2px;
+}
+
+.form-field .input-error {
+    border: 2px solid #a12622;
+}
+
+.field-error {
+    color: #a12622;
+    font-size: 0.95rem;
+    margin-top: 6px;
+}
+
+#recipe-form button {
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 6px;
+    background-color: #315b42;
+    color: #fffaf0;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#recipe-form button:hover {
+    background-color: #1e3d2b;
+}
+
+#recipe-form button:focus-visible {
+    outline: 3px solid #854126;
+    outline-offset: 4px;
+}
+
+#form-message {
+    margin-top: 20px;
+    font-weight: bold;
+}
+
 @media (max-width: 600px) {
     header {
         padding: 28px 16px 16px;

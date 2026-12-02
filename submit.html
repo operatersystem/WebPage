@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Share a Recipe | Alex's Cookbook</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="js/submitRecipe.js"></script>
+</head>
+<body>
+<header>
+    <h1>Alex's Cookbook</h1>
+    <p>Share something you love cooking</p>
+
+    <nav class="navigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="shawarma.html">Chicken Shawarma</a>
+        <a href="chopped-cheese.html">Chopped Cheese</a>
+        <a href="vodka-pasta.html">Grilled Chicken Vodka Pasta</a>
+        <a href="submit.html" aria-current="page">Share a Recipe</a>
+    </nav>
+</header>
+
+<main>
+    <h2>Share a Recipe</h2>
+    <p>Have a meal you love making? Tell me about it below.
+        All fields are required.</p>
+
+    <section>
+        <h3>Your recipe</h3>
+
+        <form id="recipe-form" novalidate>
+            <div class="form-field">
+                <label for="submitter-name">Your name</label>
+                <input type="text" id="submitter-name"
+                       name="submitterName" required
+                       aria-describedby="name-error">
+                <p class="field-error" id="name-error"></p>
+            </div>
+
+            <div class="form-field">
+                <label for="submitter-email">Email</label>
+                <input type="email" id="submitter-email"
+                       name="submitterEmail" required
+                       aria-describedby="email-error">
+                <p class="field-error" id="email-error"></p>
+            </div>
+
+            <div class="form-field">
+                <label for="recipe-title">Recipe title</label>
+                <input type="text" id="recipe-title"
+                       name="recipeTitle" required
+                       aria-describedby="title-error">
+                <p class="field-error" id="title-error"></p>
+            </div>
+
+            <div class="form-field">
+                <label for="recipe-category">Category</label>
+                <select id="recipe-category" name="category" required
+                        aria-describedby="category-error">
+                    <option value="">Choose a category</option>
+                    <option value="Breakfast">Breakfast</option>
+                    <option value="Lunch">Lunch</option>
+                    <option value="Dinner">Dinner</option>
+                    <option value="Dessert">Dessert</option>
+                    <option value="Other">Other</option>
+                </select>
+                <p class="field-error" id="category-error"></p>
+            </div>
+
+            <div class="form-field">
+                <label for="recipe-ingredients">Ingredients</label>
+                <p>Include amounts and put each ingredient on a new line.</p>
+                <textarea id="recipe-ingredients" name="ingredients"
+                          rows="7" required
+                          aria-describedby="ingredients-error"></textarea>
+                <p class="field-error" id="ingredients-error"></p>
+            </div>
+
+            <div class="form-field">
+                <label for="recipe-directions">Directions</label>
+                <p>How do you make your dish?</p>
+                <textarea id="recipe-directions" name="directions"
+                          rows="9" required
+                          aria-describedby="directions-error"></textarea>
+                <p class="field-error" id="directions-error"></p>
+            </div>
+
+            <button type="submit">Submit Recipe</button>
+            <p id="form-message" role="status"></p>
+        </form>
+    </section>
+
+    <p><a href="index.html">Back to recipes</a></p>
+
+</main>
+
+<footer>
+    <p>Alex's Cookbook</p>
+</footer>
+</body>
+</html>
