@@ -21,7 +21,7 @@ const recipeList = [
         "cardDescription": "Seasoned chicken served with a Mediterranean salad and homemade tzatziki.",
         "description": "Spiced chicken thighs served with a cucumber salad and homemade tzatziki.",
         "page": "shawarma.html",
-        "image": "NOTHING_HERE_YET",
+        "image": "images/shawarma-finished.jpg",
         "imageAlt": "Finished chicken shawarma with salad and tzatziki",
 
         "ingredientGroups": [
@@ -72,26 +72,26 @@ const recipeList = [
             {
                 "title": "Marinate the chicken",
                 "text": "Mix the olive oil, lemon juice, garlic, and spices. Coat the whole chicken thighs in the marinade. Cover and refrigerate for 4 to 8 hours.",
-                "image": "NOTHING_HERE_YET",
+                "image": "images/shawarma-marinade.jpg",
                 "imageAlt": "Chicken thighs coated in shawarma marinade"
             },
             {
                 "title": "Make the tzatziki",
                 "text": "Grate the cucumber and squeeze out its extra water. Mix it with the Greek yogurt, garlic, lemon juice, olive oil, and dill. Add salt and pepper to taste, then refrigerate until serving.",
-                "image": "NOTHING_HERE_YET",
+                "image": "images/shawarma-sauce.jpg",
                 "imageAlt": "Bowl of homemade tzatziki sauce"
             },
             {
                 "title": "Prepare the salad",
                 "text": "Combine the cucumber, tomatoes, red onion, olives, feta, parsley, and dill. Toss with a little lemon juice and olive oil.",
-                "image": "NOTHING_HERE_YET",
+                "image": "images/shawarma-salad.jpg",
                 "imageAlt": "Cucumber, tomato, olive, and feta salad"
             },
             {
                 "title": "Cook and serve",
                 "text": "Heat the oven to 425F. Place the thighs on a baking sheet and cook for about 22 to 28 minutes, until the thickest part reaches at least 165F. Broil for 2 to 4 minutes for browned edges. Rest for 5 minutes, slice, and serve with the salad, tzatziki, and pita if desired.",
-                "image": "NOTHING_HERE_YET",
-                "imageAlt": "Cooked shawarma chicken thighs before slicing"
+                "image": "images/shawarma-finished.jpg",
+                "imageAlt": "Cooked shawarma chicken dish"
             }
         ]
     },
@@ -102,7 +102,7 @@ const recipeList = [
         "cardDescription": "A toasted sandwich with chopped ground beef, peppers, onions, and melted provolone.",
         "description": "Chopped beef, peppers, onions, and melted provolone on toasted bread.",
         "page": "chopped-cheese.html",
-        "image": "NOTHING_HERE_YET",
+        "image": "images/chopped-finished.jpeg",
         "imageAlt": "Finished chopped cheese sandwich on toasted bread",
 
         "ingredientGroups": [
@@ -125,25 +125,25 @@ const recipeList = [
             {
                 "title": "Cook the peppers and onions",
                 "text": "Heat a stainless steel pan over medium-high heat. Add the beef tallow, then cook the peppers and onions for 4 to 6 minutes. Add the garlic and stir for another 30 to 60 seconds.",
-                "image": "NOTHING_HERE_YET",
+                "image": "images/chopped-veggies.jpeg",
                 "imageAlt": "Peppers and onions cooking in a pan"
             },
             {
                 "title": "Brown and chop the beef",
                 "text": "Add the ground beef to the pan. If the pan is mostly dry, add a little more tallow first. Let the beef brown for 1 to 2 minutes, then season it with salt, pepper, and paprika. Chop the beef into small pieces and mix it with the vegetables. Cook until the beef reaches 160F.",
-                "image": "NOTHING_HERE_YET",
+                "image": "images/chopped-beef.jpeg",
                 "imageAlt": "Ground beef chopped and mixed with cooked peppers and onions"
             },
             {
                 "title": "Melt the cheese",
                 "text": "Divide the beef mixture into two portions in the pan. Place two slices of provolone over each portion. Cover the pan for about 20 to 30 seconds, until the cheese melts.",
-                "image": "NOTHING_HERE_YET",
+                "image": "images/chopped-combine.jpeg",
                 "imageAlt": "Provolone melting over chopped beef"
             },
             {
                 "title": "Toast and assemble",
                 "text": "Toast the cut sides of the rolls in the pan. Transfer a portion of the cheesy beef to each roll and serve warm.",
-                "image": "NOTHING_HERE_YET",
+                "image": "images/chopped-finished.jpeg",
                 "imageAlt": "Cheesy chopped beef being added to toasted rolls"
             }
         ]
@@ -155,7 +155,7 @@ const recipeList = [
         "cardDescription": "Grilled chicken and pasta tossed in a vodka sauce.",
         "description": "Grilled chicken served over pasta in a creamy vodka sauce.",
         "page": "vodka-pasta.html",
-        "image": "NOTHING_HERE_YET",
+        "image": "images/vodka-finished.jpeg",
         "imageAlt": "Finished chicken vodka pasta with Parmesan and basil",
 
         "ingredientGroups": [
@@ -190,25 +190,25 @@ const recipeList = [
             {
                 "title": "Season the chicken",
                 "text": "Coat the chicken with olive oil, garlic, oregano, salt, and pepper. Set it aside while preparing the pasta ingredients.",
-                "image": "NOTHING_HERE_YET",
+                "image": "images/vodka-seasoned.jpeg",
                 "imageAlt": "Chicken seasoned with garlic and oregano"
             },
             {
                 "title": "Grill the chicken and boil the pasta",
                 "text": "Grill the chicken until the thickest part reaches 165F. Let it rest before slicing. Meanwhile, boil the pasta according to the package directions. Save about 1 cup of pasta water before draining.",
-                "image": "NOTHING_HERE_YET",
-                "imageAlt": "Grilled chicken resting beside cooked pasta"
+                "image": "images/vodka-grilled.jpeg",
+                "imageAlt": "Grilled chicken"
             },
             {
                 "title": "Make the vodka sauce",
                 "text": "Heat the olive oil in a pan. Cook the onion until softened, then add the garlic. Stir in the tomato paste and cook until it darkens slightly. Add the vodka and let it simmer for a few minutes. Lower the heat and stir in the cream and red pepper flakes.",
-                "image": "NOTHING_HERE_YET",
+                "image": "images/vodka-sauce.jpeg",
                 "imageAlt": "Creamy vodka sauce cooking in a pan"
             },
             {
                 "title": "Combine and serve",
                 "text": "Add the pasta and Parmesan to the sauce. Stir in a little reserved pasta water until the sauce coats the pasta. Place the sliced chicken on top and finish with fresh basil and more Parmesan.",
-                "image": "NOTHING_HERE_YET",
+                "image": "images/vodka-finished.jpeg",
                 "imageAlt": "Sliced grilled chicken being served over vodka pasta"
             }
         ]
