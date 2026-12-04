@@ -1,4 +1,5 @@
 import fs from "fs";
+import { randomUUID } from "node:crypto";
 
 const recipeFilePath = "files/recipes.json";
 const submissionFilePath = "files/submissions.json";
@@ -28,7 +29,19 @@ function readSubmissions() {
 
 function writeSubmissions(submissionList) {
     const jsonString = JSON.stringify(submissionList);
-    fs.writeFileSync(submissionFilePath, jsonString);
+    const temporaryFilePath = `${submissionFilePath}.${randomUUID()}.tmp`;
+
+    try {
+        fs.writeFileSync(temporaryFilePath, jsonString);
+        fs.renameSync(temporaryFilePath, submissionFilePath);
+    } catch (error) {
+        try {
+            fs.unlinkSync(temporaryFilePath);
+        } catch {
+            // Preserve the write or rename error if cleanup fails.
+        }
+        throw error;
+    }
 }
 
 export {
