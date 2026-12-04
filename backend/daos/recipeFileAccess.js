@@ -9,8 +9,21 @@ function readRecipes() {
 }
 
 function readSubmissions() {
-    const submissionBuffer = fs.readFileSync(submissionFilePath);
-    return JSON.parse(submissionBuffer.toString());
+    let submissionBuffer;
+    try {
+        submissionBuffer = fs.readFileSync(submissionFilePath);
+    } catch (error) {
+        if (error.code === "ENOENT") {
+            return [];
+        }
+        throw error;
+    }
+
+    const submissions = JSON.parse(submissionBuffer.toString());
+    if (!Array.isArray(submissions)) {
+        throw new TypeError("Submissions file must contain a JSON array.");
+    }
+    return submissions;
 }
 
 function writeSubmissions(submissionList) {
