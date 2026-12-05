@@ -1,0 +1,232 @@
+{
+  "info": {
+    "_postman_id": "01301ccd-0956-4277-9f97-040e14c76ec1",
+    "name": "Alex’s Cookbook – Backend Peer Review",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52846064",
+    "_collection_link": "https://go.postman.co/collection/52846064-01301ccd-0956-4277-9f97-040e14c76ec1?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Server status",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Server status returns the expected JSON\", () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.message).to.equal(\"Alex's Cookbook backend is running\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List recipes",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"List recipes returns the expected JSON\", () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body).to.be.an(\"array\");",
+              "    pm.expect(body.some(r => r.id === 1 && r.title === \"Chicken Shawarma\")).to.equal(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/recipes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "recipes"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Chicken Shawarma",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Get Chicken Shawarma returns the expected JSON\", () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.id).to.equal(1);",
+              "    pm.expect(body.title).to.equal(\"Chicken Shawarma\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/recipe/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "recipe",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Unknown recipe",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"Unknown recipe returns the expected JSON\", () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.message).to.equal(\"Recipe not found.\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/recipe/999999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "recipe",
+            "999999"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Submit without a title",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Submit without a title returns the expected JSON\", () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.message).to.equal(\"Recipe title must contain at least 3 characters.\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"submitterName\": \"Test Cook\",\n  \"submitterEmail\": \"test@example.com\",\n  \"category\": \"Dinner\",\n  \"ingredients\": \"Rice and water\",\n  \"directions\": \"Simmer the rice until tender.\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/submission",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "submission"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Submit a valid recipe",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Submit a valid recipe returns the expected JSON\", () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.message).to.equal(\"Your recipe was submitted successfully.\");",
+              "    pm.expect(body.submissionId).to.be.a(\"number\").and.above(0);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"submitterName\": \"Test Cook\",\n  \"submitterEmail\": \"test@example.com\",\n  \"category\": \"Dinner\",\n  \"ingredients\": \"Rice and water\",\n  \"directions\": \"Simmer the rice until tender.\",\n  \"recipeTitle\": \"Synthetic Rice Recipe\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/submission",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "submission"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://chronos.cs.elon.edu/akaufman3/api"
+    }
+  ]
+}
