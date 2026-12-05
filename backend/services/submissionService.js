@@ -23,7 +23,11 @@ function validateSubmission(data) {
     if (atPosition <= 0 ||
         atPosition === email.length - 1 ||
         email.indexOf("@", atPosition + 1) !== -1 ||
-        email.includes(" ")) {
+        email.includes(" ") ||
+        email.includes("\t") ||
+        email.includes("\r") ||
+        email.includes("\n") ||
+        email.includes("\f")) {
         return "Enter a valid email address.";
     }
 
